@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.io.*;
 
 /**
- * This reads the insurance policy from the textfile PolicyInformation.txt,
+ * This will read the insurance policy from the textfile PolicyInformation.txt,
  * it stores Policy objects in an ArrayList and displays each policy's
  * details, and reports the number of smokers and non-smokers.
  */
@@ -23,11 +23,11 @@ public class Project_Josue_Samuell
         int smokerCount = 0;
         int nonSmokerCount = 0;
         
-        // This opens the text file for reading
+        // This will open the text file for reading
         File file = new File("PolicyInformation.txt");
         Scanner inputFile = new Scanner(file);
         
-        // This creates an ArrayList to store the Policy objects
+        // This will create an ArrayList to store the Policy objects
         ArrayList<Policy> policies = new ArrayList<Policy>();
         
         // This will read all the policy records from the file
