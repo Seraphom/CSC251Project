@@ -35,9 +35,9 @@ public class Policy
      * @param firstName This is the policyholder's first name.
      * @param lastName This is the policyholder's last name.
      * @param age This is for the policyholder's age.
-     * @param smokingStatus This is for the smoking status of the policyholder ("smoker or "non-smoker").
-     * @param height This is the policyholder's height in inches.
-     * @param weight This is for the policyholder's weight in pounds.
+     * @param smokingStatus This is for the smoking status of the policyholder (whether they're "smoker or "non-smoker").
+     * @param height This is the policyholder's height.
+     * @param weight This is for the policyholder's weight.
      */
     public Policy(String policyNumber, String providerName, String firstName,
                   String lastName, int age, String smokingStatus,
