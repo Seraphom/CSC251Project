@@ -35,7 +35,7 @@ public class PolicyHolder
     {
         firstName = object2.firstName;
         lastName = object2.lastName;
-        age = object.age;
+        age = object2.age;
         smokingStatus = object2.smokingStatus;
         height = object2.height;
         weight = object2.weight;
