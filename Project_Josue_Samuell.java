@@ -56,9 +56,9 @@ public class Project_Josue_Samuell
                     inputFile.nextLine();
                 }
                 
-                Policy policy = new Policy(policyNumber, providerName, firstName,
-                                           lastName, age, smokingStatus,
-                                           height, weight);
+                PolicyHolder holder = new PolicyHolder(firstName, lastName, age,
+                                                       smokingStatus, height, weight);
+                Policy policy = new Policy(policyNumber, providerName, holder);
                 policies.add(policy);
             }
         }
@@ -70,24 +70,10 @@ public class Project_Josue_Samuell
         {
             Policy currentPolicy = policies.get(index);
             
-            System.out.println("Policy Number: " + currentPolicy.getPolicyNumber());
-            System.out.println("Provider Name: " + currentPolicy.getProviderName());
-            System.out.println("Policyholder's First Name: " + currentPolicy.getFirstName());
-            System.out.println("Policyholder's Last Name: " + currentPolicy.getLastName());
-            System.out.println("Policyholder's Age: " + currentPolicy.getAge());
-            System.out.println("Policyholder's Smoking Status (smoker/non-smoker): " +
-                               currentPolicy.getSmokingStatus());
-            System.out.printf("Policyholder's Height: %.1f inches\n",
-                              currentPolicy.getHeight());
-            System.out.printf("Policyholder's Weight: %.1f pounds\n",
-                              currentPolicy.getWeight());
-            System.out.printf("Policyholder's BMI: %.2f\n",
-                              currentPolicy.calculateBMI());
-            System.out.printf("Policy Price: $%.2f\n",
-                              currentPolicy.calculatePolicyPrice());
+            System.out.println(currentPolicy);
             System.out.println();
             
-            if (currentPolicy.getSmokingStatus().equalsIgnoreCase("smoker"))
+            if (currentPolicy.getPolicyHolder().getSmokingStatus().equalsIgnoreCase("smoker"))
             {
                 smokerCount++;
             }
@@ -98,6 +84,7 @@ public class Project_Josue_Samuell
         }
         
         
+        System.out.println("There were " + Policy.getPolicyCount() + " Policy objects created.");
         System.out.println("The number of policies with a smoker is: " + smokerCount);
         System.out.println("The number of policies with a non-smoker is: " + nonSmokerCount);
         
