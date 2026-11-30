@@ -1,5 +1,7 @@
 public class Policy
 {
+    private static int policyCount = 0;
+    
     private String policyNumber;
     private String providerName;
     private PolicyHolder policyHolder;
@@ -9,6 +11,7 @@ public class Policy
         policyNumber = "";
         providerName = "";
         policyHolder = new PolicyHolder();
+        policyCount++;
     }
     
     public Policy(String policyNumber, String providerName, PolicyHolder policyHolder)
@@ -16,6 +19,7 @@ public class Policy
         this.policyNumber = policyNumber;
         this.providerName = providerName;
         this.policyHolder = new PolicyHolder(policyHolder);
+        policyCount++;
     }
     
     public void setPolicyNumber(String policyNumber)
@@ -48,6 +52,11 @@ public class Policy
         return new PolicyHolder(policyHolder);
     }
     
+    public static int getPolicyCount()
+    {
+        return policyCount;
+    }
+    
     public double calculatePolicyPrice()
     {
         final double BASE_PRICE = 600.0;
@@ -76,5 +85,16 @@ public class Policy
         }
        
         return price;
+    }
+    
+    public String toString()
+    {
+        return String.format("Policy Number: %s\n" +
+                             "Provider Name: %s\n" +
+                             "%s\n" +
+                             "Policy Price: $%.2f",
+                             policyNumber, providerName, 
+                             policyHolder.toString(),
+                             calculatePolicyPrice());
     }
 }
