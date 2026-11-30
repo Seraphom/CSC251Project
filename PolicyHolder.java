@@ -106,4 +106,17 @@ public class PolicyHolder
         final double BMI_FACTOR = 703.0;
         return (weight * BMI_FACTOR) / (height * height);
     }
+    
+    public String toString()
+    {
+        return String.format("Policyholder's First Name: %s\n" +
+                             "Policyholder's Last Name: %s\n" +
+                             "Policyholder's Age: %d\n" +
+                             "Policyholder's Smoking Status (Y/N): %s\n" +
+                             "Policyholder's Height: %.1f inches\n" +
+                             "Policyholder's Weight: %.1f pounds\n" +
+                             "Policyholder's BMI: %.2f",
+                             firstName, lastName, age, smokingStatus,
+                             height, weight, calculateBMI());
+    }
 }
